@@ -9,8 +9,8 @@ library(ggtext)
 
 merged_clean <- readr::read_tsv("C:/Users/chris/Desktop/EPOC/EPOC-Kiel/01_data/00_bids/participants.tsv")
 
-eeg_vars  <- c("theta_peak_power_Pre","alpha_peak_power_Pre",
-               "theta_peak_power_Post","alpha_peak_power_Post")
+eeg_vars  <- c("theta_peak_power_pre","alpha_peak_power_pre",
+               "theta_peak_power_post","alpha_peak_power_post")
 test_vars <- c("facit_f_FS","hads_d_total_score","hads_a_total_score","psqi_total_score",
                "pvt_reaction_time", "moca")
 
@@ -18,30 +18,30 @@ merged_clean[eeg_vars] <- lapply(merged_clean[eeg_vars], function(x) as.numeric(
 merged_clean[test_vars] <- lapply(merged_clean[test_vars], function(x) as.numeric(as.character(x)))
 
 # remove participants with missing EEG data
-merged_clean <- merged_clean[!is.na(merged_clean$alpha_peak_power_Pre),]
+merged_clean <- merged_clean[!is.na(merged_clean$alpha_peak_power_pre),]
 
 ########################## outlier analyses ###################################
 
 # Scatterplots
-plot(merged_clean$alpha_peak_power_Pre, 
+plot(merged_clean$alpha_peak_power_pre, 
      main = "Scatterplot of Alpha Peak Power (Pre)", 
      xlab = "Index", 
      ylab = "Alpha Peak Power (Pre)", 
      pch = 16,  
      col = "blue")
-plot(merged_clean$alpha_peak_power_Post, 
+plot(merged_clean$alpha_peak_power_post, 
      main = "Scatterplot of Alpha Peak Power (Post)", 
      xlab = "Index", 
      ylab = "Alpha Peak Power (Post)", 
      pch = 16,  
      col = "blue")
-plot(merged_clean$theta_peak_power_Pre, 
+plot(merged_clean$theta_peak_power_pre, 
      main = "Scatterplot of Theta Peak Power (Pre)", 
      xlab = "Index", 
      ylab = "Theta Peak Power (Pre)", 
      pch = 16,  
      col = "blue")
-plot(merged_clean$theta_peak_power_Post, 
+plot(merged_clean$theta_peak_power_post, 
      main = "Scatterplot of Theta Peak Power (Post)", 
      xlab = "Index", 
      ylab = "Theta Peak Power (Post)", 
@@ -50,26 +50,29 @@ plot(merged_clean$theta_peak_power_Post,
 
 
 
-pre_lim_a <- mean(merged_clean$alpha_peak_power_Pre) + 5 * sd(merged_clean$alpha_peak_power_Pre)
-post_lim_a <- mean(merged_clean$alpha_peak_power_Post) + 5 * sd(merged_clean$alpha_peak_power_Post)
-pre_lim_t <- mean(merged_clean$theta_peak_power_Pre) + 5 * sd(merged_clean$theta_peak_power_Pre)
-post_lim_t <- mean(merged_clean$theta_peak_power_Post) + 5 * sd(merged_clean$theta_peak_power_Post)
+pre_lim_a <- mean(merged_clean$alpha_peak_power_pre) + 5 * sd(merged_clean$alpha_peak_power_pre)
+post_lim_a <- mean(merged_clean$alpha_peak_power_post) + 5 * sd(merged_clean$alpha_peak_power_post)
+pre_lim_t <- mean(merged_clean$theta_peak_power_pre) + 5 * sd(merged_clean$theta_peak_power_pre)
+post_lim_t <- mean(merged_clean$theta_peak_power_post) + 5 * sd(merged_clean$theta_peak_power_post)
 
 original <- merged_clean
 
 to_remove <- which(
-  original$alpha_peak_power_Pre  >= pre_lim_a |
-    original$alpha_peak_power_Post >= post_lim_a |
-    original$theta_peak_power_Pre  >= pre_lim_t |
-    original$theta_peak_power_Post >= post_lim_t
+  original$alpha_peak_power_pre  >= pre_lim_a |
+    original$alpha_peak_power_post >= post_lim_a |
+    original$theta_peak_power_pre  >= pre_lim_t |
+    original$theta_peak_power_post >= post_lim_t
 )
 
 to_remove
 
-merged_clean <- merged_clean[merged_clean$alpha_peak_power_Pre  < pre_lim_a, ]
-merged_clean <- merged_clean[merged_clean$alpha_peak_power_Post < post_lim_a, ]
-merged_clean <- merged_clean[merged_clean$theta_peak_power_Pre  < pre_lim_t, ]
-merged_clean <- merged_clean[merged_clean$theta_peak_power_Post < post_lim_t, ]
+merged_clean <- merged_clean[merged_clean$alpha_peak_power_pre  < pre_lim_a, ]
+merged_clean <- merged_clean[merged_clean$alpha_peak_power_post < post_lim_a, ]
+merged_clean <- merged_clean[merged_clean$theta_peak_power_pre  < pre_lim_t, ]
+merged_clean <- merged_clean[merged_clean$theta_peak_power_post < post_lim_t, ]
+
+write.csv(merged_clean, "C:/Users/chris/Desktop/EPOC/EPOC-Kiel/01_data/participants_eeg_94.csv",
+          row.names = FALSE)
 
 ####################################################################
 
@@ -86,7 +89,7 @@ group_colors <- c(
 # THETA
 
 theta_long <- merged_clean %>%
-  select(group_Fatigue, theta_peak_power_Pre, theta_peak_power_Post) %>%
+  select(group_Fatigue, theta_peak_power_pre, theta_peak_power_post) %>%
   pivot_longer(
     cols = starts_with("theta_peak_power"),
     names_to = "Time",
@@ -95,7 +98,7 @@ theta_long <- merged_clean %>%
   mutate(
     Time = factor(
       Time,
-      levels = c("theta_peak_power_Pre", "theta_peak_power_Post"),
+      levels = c("theta_peak_power_pre", "theta_peak_power_post"),
       labels = c("Pre-Stimulus", "Post-Stimulus")
     ),
     group = factor(
@@ -154,13 +157,13 @@ p_theta <- ggplot(theta_summary,
     axis.text.x = element_markdown(),
     axis.title.y = element_markdown()
   ) +
-  coord_cartesian(ylim = c(0, 0.06))
+  coord_cartesian(ylim = c(0, 0.09))
 
 ###############################################################################
 # ALPHA
 
 alpha_long <- merged_clean %>%
-  select(group_Fatigue, alpha_peak_power_Pre, alpha_peak_power_Post) %>%
+  select(group_Fatigue, alpha_peak_power_pre, alpha_peak_power_post) %>%
   pivot_longer(
     cols = starts_with("alpha_peak_power"),
     names_to = "Time",
@@ -169,7 +172,7 @@ alpha_long <- merged_clean %>%
   mutate(
     Time = factor(
       Time,
-      levels = c("alpha_peak_power_Pre", "alpha_peak_power_Post"),
+      levels = c("alpha_peak_power_pre", "alpha_peak_power_post"),
       labels = c("Pre-Stimulus", "Post-Stimulus")
     ),
     group = factor(
@@ -228,7 +231,7 @@ p_alpha <- ggplot(alpha_summary,
     axis.text.x = element_markdown(),
     axis.title.y = element_markdown()
   ) +
-  coord_cartesian(ylim = c(0, 0.035))
+  coord_cartesian(ylim = c(0, 0.04))
 
 combined_plot <- (p_alpha + p_theta) + plot_layout(guides = "collect") &
   theme(legend.position = "top")

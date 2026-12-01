@@ -353,6 +353,11 @@ main_results = load('C:\Users\chris\Desktop\EPOC\EPOC-Kiel\01_data\02_fooof_pvt\
     'results_pre', 'results_post');
 main_ids = string({main_results.results_pre.id});
 main_ids = main_ids(strlength(main_ids) > 0);
+
+% Exclude the two EEG outliers
+excluded_ids = ["sub-ZO22NA", "sub-PS79EG"];  % IDs ersetzen
+main_ids = setdiff(main_ids, excluded_ids);
+
 keep_idx = ismember(string(used_ids), main_ids);
 freq_pre = freq_pre(keep_idx);
 freq_post = freq_post(keep_idx);

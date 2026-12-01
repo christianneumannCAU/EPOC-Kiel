@@ -49,7 +49,7 @@ assert(numel(unique(main_ids)) == numel(main_ids), ...
     'Duplicate IDs in fooofed.mat.');
 
 % Set to false when the TFR is already saved and only the plot should be recreated.
-recomputeTFR = true;
+recomputeTFR = false;
 workspace_file = [PATHOUT 'topoplot_workspace.mat'];
 
 if recomputeTFR
@@ -318,6 +318,18 @@ else
     TFR = tfr_saved.TFR;
     used_ids = string(tfr_saved.TFR_ids);
 end
+
+% Exclude the two EEG outliers
+excluded_ids = ["sub-ZO22NA", "sub-PS79EG"];  % IDs ersetzen
+
+main_ids = setdiff(main_ids, excluded_ids, 'stable');
+
+keep_idx = ismember(used_ids, main_ids);
+TFR = TFR(keep_idx);
+used_ids = used_ids(keep_idx);
+
+assert(numel(used_ids) == 94, ...
+    'Expected 94 participants after outlier exclusion.');
 
 % Confirm that the saved/recomputed TFR still matches the main EEG cohort.
 assert(numel(used_ids) == numel(main_ids) && ...
