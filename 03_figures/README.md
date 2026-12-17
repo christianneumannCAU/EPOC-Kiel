@@ -1,11 +1,22 @@
-## Folder description
+# EPOC
+
+## Project discription
+
+A project to investigate neurophysiological correlates of Post-COVID Symptoms by the means of EEG.
+
+## Supervisors
+
+* Prof. Dr. med. Walter Maetzler
+* Dr. Julius Welzel
+* Prof. Dr. Julian Keil
+
+## Folder structure
 
 
 
-* **01\_bad\_trials\_z\_pvt**		: Plots of z-scores of all trials for each participant in PVT. Used to remove trials before ICA (EPOC\\02\_scripts\\s01\_badChannelsAndICA)
-* **02\_ica\_plots\_pvt** 		: Topography plots for each participant showing good and noisy ICA components in PVT in seperate files (with IC-label in (EPOC\\02\_scripts\\s01\_badChannelsAndICA))
-* **03\_fooof\_pvt**			: Plots of aperiodic component and oscillatory power in PVT (before and after stimulus) for every participant after using specParam (03\_scripts\\02\_scripts\\s02\_aperiodic\_power)
-* **04\_alpha\_peak\_pvt**		: Powerspectra highlighting the alpha band and its peak (03\_scripts\\02\_scripts\\s02\_aperiodic\_power)
-* **05\_theta\_peak\_pvt**		: Powerspectra highlighting the theta band and its peak (03\_scripts\\02\_scripts\\s02\_aperiodic\_power)
-* **06\_eeg\_peaks**			: Graph showing changes from pre- to post-Stimulus for alpha and theta (03\_scripts\\02\_scripts\\s06\_pre\_post\_increase\_eeg), topography plots (03\_scripts\\02\_scripts\\s08\_topoplots\_beforeafter\_groups), and  time-frequency representation (03\_scripts\\02\_scripts\\s09\_TFR\_plots)
-
+* 01\_data *(raw data in BIDS Format can bew downloaded at OpenNeuro: )*
+* 02\_scripts *(code to process and evaluate the data)*
+* 03\_figures *(graphical representations of data processing and results)*
+* 04\_software *(software used for EEG processing - fieldtrip 20250106 and EEGLAB 2024.2)*
+* BC-128-pass-lay.mat *(contains 2D and 3D positions of the electrodes of the cap that was used. Necessary to visualize data)*
+* environment.yml *(contains the version of python that was used and the necessary packages)*
