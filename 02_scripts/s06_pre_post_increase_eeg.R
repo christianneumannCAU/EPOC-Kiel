@@ -81,9 +81,10 @@ merged_clean <- merged_clean %>%
   filter(group_Fatigue != "n/a")
 
 group_colors <- c(
-  "clinically significant fatigue" = "#CC79A7",
-  "no clinically significant fatigue" = "#82325E"
+  "CSF" = "#CC79A7",
+  "no CSF" = "#82325E"
 )
+
 
 ###############################################################################
 # THETA
@@ -108,8 +109,8 @@ theta_long <- merged_clean %>%
         "no clinically relevant fatigue"
       ),
       labels = c(
-        "clinically significant fatigue",
-        "no clinically significant fatigue"
+        "CSF",
+        "no CSF"
       )
     )
   )
@@ -182,8 +183,8 @@ alpha_long <- merged_clean %>%
         "no clinically relevant fatigue"
       ),
       labels = c(
-        "clinically significant fatigue",
-        "no clinically significant fatigue"
+        "CSF",
+        "no CSF"
       )
     )
   )
